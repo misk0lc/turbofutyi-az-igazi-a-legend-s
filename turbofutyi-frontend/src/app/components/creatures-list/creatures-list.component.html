@@ -1,0 +1,85 @@
+<div class="page-container">
+  <!-- Fejléc -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <h1>🦄 KÜLKAT</h1>
+        <span>Különleges Lények Katasztere</span>
+      </div>
+      <nav>
+        <a routerLink="/creatures" routerLinkActive="active">Lények</a>
+        <a routerLink="/contact" routerLinkActive="active">Kapcsolat</a>
+        <button class="btn-logout" (click)="logout()">Kijelentkezés</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Főtartalom -->
+  <main class="main-content">
+    <div class="page-header">
+      <h2>Különleges Lények</h2>
+      <a routerLink="/creatures/new" class="btn-primary">+ Új lény hozzáadása</a>
+    </div>
+
+    <!-- Betöltés -->
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Lények betöltése...</p>
+      </div>
+    }
+
+    <!-- Hibaüzenet -->
+    @if (errorMessage && !loading) {
+      <div class="error-box">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <!-- Lények listája -->
+    @if (!loading && creatures.length > 0) {
+      <div class="creatures-grid">
+        @for (creature of creatures; track creature.id) {
+          <div class="creature-card">
+            <div class="card-header">
+              <h3>{{ creature.name }}</h3>
+              @if (creature.category) {
+                <span class="category-badge">{{ creature.category.name }}</span>
+              }
+            </div>
+            
+            <p class="description">{{ creature.description }}</p>
+            
+            @if (creature.abilities && creature.abilities.length > 0) {
+              <div class="abilities">
+                <strong>Képességek:</strong>
+                <div class="ability-tags">
+                  @for (ability of creature.abilities; track ability.id) {
+                    <span class="ability-tag">{{ ability.name }}</span>
+                  }
+                </div>
+              </div>
+            }
+            
+            <div class="card-actions">
+              <a [routerLink]="['/creatures', creature.id]" class="btn-view">Megtekintés</a>
+              <a [routerLink]="['/creatures', creature.id, 'edit']" class="btn-edit">Szerkesztés</a>
+              <a [routerLink]="['/creatures', creature.id, 'gallery']" class="btn-gallery">Galéria</a>
+              <button (click)="deleteCreature(creature.id)" class="btn-delete">Törlés</button>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Üres állapot -->
+    @if (!loading && creatures.length === 0 && !errorMessage) {
+      <div class="empty-state">
+        <p class="empty-icon">🔍</p>
+        <h3>Még nincsenek lények</h3>
+        <p>Hozd létre az első különleges lényt!</p>
+        <a routerLink="/creatures/new" class="btn-primary">+ Új lény hozzáadása</a>
+      </div>
+    }
+  </main>
+</div>

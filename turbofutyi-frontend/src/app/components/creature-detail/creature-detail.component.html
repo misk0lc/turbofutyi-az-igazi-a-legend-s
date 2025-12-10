@@ -1,0 +1,70 @@
+<div class="page-container">
+  <div class="detail-container">
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Betöltés...</p>
+      </div>
+    }
+
+    @if (errorMessage && !loading) {
+      <div class="error-box">
+        {{ errorMessage }}
+        <button class="btn-primary" (click)="goBack()">Vissza a listához</button>
+      </div>
+    }
+
+    @if (creature && !loading) {
+      <div class="detail-header">
+        <button class="btn-back" (click)="goBack()">← Vissza</button>
+        <div class="header-actions">
+          <a [routerLink]="['/creatures', creature.id, 'edit']" class="btn-edit">Szerkesztés</a>
+          <a [routerLink]="['/creatures', creature.id, 'gallery']" class="btn-gallery">Galéria</a>
+          <button class="btn-delete" (click)="deleteCreature()">Törlés</button>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <div class="card-header">
+          <h1>{{ creature.name }}</h1>
+          @if (creature.category) {
+            <span class="category-badge">{{ creature.category.name }}</span>
+          }
+        </div>
+
+        <div class="detail-section">
+          <h3>📝 Leírás</h3>
+          <p>{{ creature.description }}</p>
+        </div>
+
+        @if (creature.abilities && creature.abilities.length > 0) {
+          <div class="detail-section">
+            <h3>✨ Képességek</h3>
+            <div class="abilities-list">
+              @for (ability of creature.abilities; track ability.id) {
+                <div class="ability-item">
+                  <span class="ability-icon">⚡</span>
+                  <div>
+                    <strong>{{ ability.name }}</strong>
+                    @if (ability.description) {
+                      <p>{{ ability.description }}</p>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="detail-section metadata">
+          @if (creature.created_at) {
+            <p><strong>Létrehozva:</strong> {{ creature.created_at | date: 'yyyy.MM.dd HH:mm' }}</p>
+          }
+          @if (creature.updated_at) {
+            <p><strong>Utoljára módosítva:</strong> {{ creature.updated_at | date: 'yyyy.MM.dd HH:mm' }}</p>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,127 @@
+<div class="page-container">
+  <!-- Fejléc -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <h1>🦄 KÜLKAT</h1>
+        <span>Különleges Lények Katasztere</span>
+      </div>
+      <nav>
+        <a routerLink="/creatures">Lények</a>
+        <a routerLink="/contact" class="active">Kapcsolat</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Főtartalom -->
+  <main class="main-content">
+    <div class="contact-container">
+      <div class="contact-info">
+        <h2>📧 Kapcsolatfelvétel</h2>
+        <p>Van kérdésed vagy észrevételed? Írj nekünk!</p>
+        
+        <div class="info-cards">
+          <div class="info-card">
+            <span class="icon">📍</span>
+            <div>
+              <strong>Cím</strong>
+              <p>1234 Budapest, Mágikus utca 42.</p>
+            </div>
+          </div>
+          
+          <div class="info-card">
+            <span class="icon">📞</span>
+            <div>
+              <strong>Telefon</strong>
+              <p>+36 1 234 5678</p>
+            </div>
+          </div>
+          
+          <div class="info-card">
+            <span class="icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <p>info&#64;kulkat.hu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrapper">
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+          <h3>Küldj üzenetet</h3>
+
+          @if (successMessage) {
+            <div class="success-message">
+              {{ successMessage }}
+            </div>
+          }
+
+          @if (errorMessage) {
+            <div class="error-message">
+              {{ errorMessage }}
+            </div>
+          }
+
+          <!-- Név -->
+          <div class="form-group">
+            <label for="name">Neved *</label>
+            <input 
+              type="text" 
+              id="name" 
+              formControlName="name" 
+              placeholder="Teljes neved"
+              [class.invalid]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched"
+            >
+            @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
+              <small class="error">{{ getErrorMessage('name') }}</small>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email címed *</label>
+            <input 
+              type="email" 
+              id="email" 
+              formControlName="email" 
+              placeholder="pelda@email.com"
+              [class.invalid]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched"
+            >
+            @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+              <small class="error">{{ getErrorMessage('email') }}</small>
+            }
+          </div>
+
+          <!-- Üzenet -->
+          <div class="form-group">
+            <label for="message">Üzeneted *</label>
+            <textarea 
+              id="message" 
+              formControlName="message" 
+              rows="6"
+              placeholder="Írd ide az üzeneted..."
+              [class.invalid]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"
+            ></textarea>
+            @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+              <small class="error">{{ getErrorMessage('message') }}</small>
+            }
+          </div>
+
+          <!-- Küldés gomb -->
+          <button 
+            type="submit" 
+            class="btn-primary" 
+            [disabled]="loading || contactForm.invalid"
+          >
+            @if (loading) {
+              <span>Küldés...</span>
+            } @else {
+              <span>Üzenet küldése</span>
+            }
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>

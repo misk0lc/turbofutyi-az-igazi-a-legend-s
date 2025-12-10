@@ -1,0 +1,110 @@
+<div class="page-container">
+  <div class="form-container">
+    <div class="form-header">
+      <h2>✏️ Lény Szerkesztése</h2>
+      <p>Módosítsd a lény adatait</p>
+    </div>
+
+    <form [formGroup]="creatureForm" (ngSubmit)="onSubmit()">
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      @if (loading && !creatureForm.value.name) {
+        <div class="loading">
+          <div class="spinner"></div>
+          <p>Betöltés...</p>
+        </div>
+      } @else {
+        <!-- Név -->
+        <div class="form-group">
+          <label for="name">Lény neve *</label>
+          <input 
+            type="text" 
+            id="name" 
+            formControlName="name" 
+            placeholder="pl. Teleportáló Teve"
+            [class.invalid]="creatureForm.get('name')?.invalid && creatureForm.get('name')?.touched"
+          >
+          @if (creatureForm.get('name')?.invalid && creatureForm.get('name')?.touched) {
+            <small class="error">A névnek minimum 3 karakter hosszúnak kell lennie!</small>
+          }
+        </div>
+
+        <!-- Leírás -->
+        <div class="form-group">
+          <label for="description">Leírás *</label>
+          <textarea 
+            id="description" 
+            formControlName="description" 
+            rows="5"
+            placeholder="Írd le a lény különleges tulajdonságait..."
+            [class.invalid]="creatureForm.get('description')?.invalid && creatureForm.get('description')?.touched"
+          ></textarea>
+          @if (creatureForm.get('description')?.invalid && creatureForm.get('description')?.touched) {
+            <small class="error">A leírásnak minimum 10 karakter hosszúnak kell lennie!</small>
+          }
+        </div>
+
+        <!-- Kategória -->
+        <div class="form-group">
+          <label for="category_id">Kategória *</label>
+          <select 
+            id="category_id" 
+            formControlName="category_id"
+            [class.invalid]="creatureForm.get('category_id')?.invalid && creatureForm.get('category_id')?.touched"
+          >
+            <option value="">Válassz kategóriát...</option>
+            @for (category of categories; track category.id) {
+              <option [value]="category.id">{{ category.name }}</option>
+            }
+          </select>
+          @if (creatureForm.get('category_id')?.invalid && creatureForm.get('category_id')?.touched) {
+            <small class="error">A kategória kiválasztása kötelező!</small>
+          }
+        </div>
+
+        <!-- Képességek -->
+        <div class="form-group">
+          <label>Képességek</label>
+          <div class="abilities-grid">
+            @for (ability of abilities; track ability.id) {
+              <div 
+                class="ability-checkbox"
+                [class.selected]="isAbilitySelected(ability.id)"
+                (click)="toggleAbility(ability.id)"
+              >
+                <span class="checkbox">
+                  @if (isAbilitySelected(ability.id)) {
+                    <span>✓</span>
+                  }
+                </span>
+                <span class="ability-name">{{ ability.name }}</span>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Gombok -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="cancel()">
+            Mégse
+          </button>
+          <button 
+            type="submit" 
+            class="btn-primary" 
+            [disabled]="loading || creatureForm.invalid"
+          >
+            @if (loading) {
+              <span>Mentés...</span>
+            } @else {
+              <span>Mentés</span>
+            }
+          </button>
+        </div>
+      }
+    </form>
+  </div>
+</div>

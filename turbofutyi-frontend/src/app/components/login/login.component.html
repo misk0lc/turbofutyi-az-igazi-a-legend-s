@@ -1,0 +1,62 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="logo-section">
+      <h1>🦄 KÜLKAT</h1>
+      <p>Különleges Lények Katasztere</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <h2>Bejelentkezés</h2>
+
+      <!-- Hibaüzenet -->
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <!-- Email mező -->
+      <div class="form-group">
+        <label for="email">Email cím</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email" 
+          placeholder="pelda@email.com"
+          [class.invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched"
+        >
+        @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+          <small class="error">{{ getErrorMessage('email') }}</small>
+        }
+      </div>
+
+      <!-- Jelszó mező -->
+      <div class="form-group">
+        <label for="password">Jelszó</label>
+        <input 
+          type="password" 
+          id="password" 
+          formControlName="password" 
+          placeholder="••••••"
+          [class.invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+        >
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <small class="error">{{ getErrorMessage('password') }}</small>
+        }
+      </div>
+
+      <!-- Bejelentkezés gomb -->
+      <button 
+        type="submit" 
+        class="btn-primary" 
+        [disabled]="loading || loginForm.invalid"
+      >
+        @if (loading) {
+          <span>Betöltés...</span>
+        } @else {
+          <span>Bejelentkezés</span>
+        }
+      </button>
+    </form>
+  </div>
+</div>

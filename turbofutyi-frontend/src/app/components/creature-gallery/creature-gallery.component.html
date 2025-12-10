@@ -1,0 +1,66 @@
+<div class="page-container">
+  <div class="gallery-container">
+    <div class="gallery-header">
+      <button class="btn-back" (click)="goBack()">← Vissza</button>
+      <h2>📷 {{ creatureName }} Galéria</h2>
+    </div>
+
+    @if (errorMessage) {
+      <div class="error-message">
+        {{ errorMessage }}
+      </div>
+    }
+
+    <!-- Feltöltés -->
+    <div class="upload-section">
+      <label for="file-upload" class="upload-button">
+        @if (uploading) {
+          <span>Feltöltés...</span>
+        } @else {
+          <span>+ Új kép feltöltése</span>
+        }
+      </label>
+      <input 
+        id="file-upload" 
+        type="file" 
+        accept="image/*" 
+        (change)="onFileSelected($event)"
+        [disabled]="uploading"
+        style="display: none;"
+      >
+    </div>
+
+    <!-- Betöltés -->
+    @if (loading) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Képek betöltése...</p>
+      </div>
+    }
+
+    <!-- Galéria -->
+    @if (!loading && images.length > 0) {
+      <div class="images-grid">
+        @for (image of images; track image.id) {
+          <div class="image-card">
+            <img [src]="image.image_path" [alt]="creatureName">
+            <div class="image-overlay">
+              <a [href]="image.image_path" target="_blank" class="btn-view">
+                🔍 Nagyítás
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <!-- Üres állapot -->
+    @if (!loading && images.length === 0 && !errorMessage) {
+      <div class="empty-state">
+        <p class="empty-icon">🖼️</p>
+        <h3>Még nincsenek képek</h3>
+        <p>Tölts fel képeket ehhez a lényhez!</p>
+      </div>
+    }
+  </div>
+</div>
